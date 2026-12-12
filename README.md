@@ -1,13 +1,13 @@
 # ゆめこ、今日も創作中。
 
-[ゆめこの制作室](https://blackbeatbeast.github.io/yumeko-anime-teaser/) は、AIやCodexとつくった4作品をアニメ風に紹介するサイトです。
+既存のアニメ風ティザーを、AI/Codexとつくった4作品の紹介へ更新したローカル草案です。
 
 - BookVoice：本の段落再生、地の文・台詞の声分け。開発ベータ。
 - AINE：AIとのメッセージ・音声会話、会話の整理と分岐。
 - 育児ログ：スマホで記録し、時刻順の紙ビューから書き写すPWA。
 - IrodoriMicBridge：マイクの文字起こしからIrodoriTTSと仮想音声出力へつなぐツール。
 
-トップは昼、夕方、夜の3枚をボタンまたは左右のスワイプで切り替えられます。4作品の機能デモに続いて、制作の様子を3枚のイラストで紹介します。
+元のキャラクター素材、ヒーローの構図、紙色・ピンク・黄色・紫、黒い枠と影、斜めの額縁、動く帯、ぬボタンを維持しています。ゲーム・配信紹介と創作エピソードは、4作品と制作過程に置き換えました。
 
 ## ローカル確認
 
@@ -19,7 +19,7 @@ npm run build:pages
 npm run preview:pages
 ```
 
-http://127.0.0.1:4382/yumeko-anime-teaser/ で表示を確認できます。ローカルの静的ファイルだけを配信し、アプリ本体やデータベースへ接続しません。
+http://127.0.0.1:4382/yumeko-anime-teaser/ で草案を確認できます。ローカルの静的ファイルだけを配信し、アプリ本体やデータベースへ接続しません。
 
 ## デモ素材
 
@@ -70,4 +70,4 @@ GitHub Pagesの既存構成を維持。`main`へのpushを `.github/workflows/pa
 
 実UI差し替え前：`checkpoint-before-real-ui`（`62c0269`）。
 
-`public/studio-*.webp` は、元のXアイコンを参照して画像生成した7枚です。初版で使ったPNGの記録は `docs/asset-prompts.md` にあります。見出しの `studio.woff2` はGoogle FontsのMochiy Pop Oneを必要な文字に絞ったものです。ライセンスは `public/fonts/OFL-Mochiy-Pop-One.txt` にあります。
+既存キャラクターPNGは変更していません。素材由来と生成指示は `docs/asset-prompts.md`。主役は本人の公開Xアイコンを参考に描き起こした既存素材です。

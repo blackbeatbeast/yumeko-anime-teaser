@@ -1,8 +1,9 @@
-/* Project demos, captions and confetti. */
+/* Extend the existing anime teaser: original palette, portraits, frames,
+   hero composition, ticker, footer and reduced-motion behavior are retained. */
 @font-face{font-family:'Yumeko Nu Pop';src:url('/yumeko-anime-teaser/fonts/yumeko-nu-pop.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+306C,U+FF0F,U+FF3C}
-
-
-
+.showcase-hero .hero-copy h1{font-size:clamp(42px,5.2vw,82px)}
+.hero-mini-index{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px;font-size:11px;letter-spacing:.12em}
+.hero-mini-index>span:first-child{border-bottom:2px solid var(--ink);padding-bottom:4px;font-weight:800}
 .works-section{background:var(--paper)}
 .works-heading h2{font-size:clamp(34px,4.4vw,62px);line-height:1.45}
 .marker{background:linear-gradient(transparent 65%,var(--yellow) 65%)}
@@ -77,9 +78,9 @@
 video:focus-visible,summary:focus-visible{outline:3px solid #70264e;outline-offset:4px}
 @media(max-width:1000px){.work-index{grid-template-columns:repeat(2,1fr)}.work-index a:nth-child(3){border-left:0}.work-index a:nth-child(n+3){border-top:1px solid var(--ink)}.project{gap:28px;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.project-copy h3{font-size:27px}.project-copy h4{font-size:27px}.project-description{font-size:14px}.about-section{gap:55px}.journey-grid article{padding-inline:20px}}
 @media(max-width:760px){.project{grid-template-columns:1fr;gap:28px;padding-block:46px}.project-copy h3{font-size:34px}.project-copy h4{font-size:30px;margin-block:17px}.project-description{font-size:15px;max-width:580px}.project-demo{max-width:650px;width:100%;transform:rotate(.7deg)}.work-index{margin-bottom:45px}.journey-grid{grid-template-columns:1fr}.journey-grid article,.journey-grid article:first-child{padding:28px 0}.journey-grid article+article{border-left:0;border-top:1px solid #fff6}.journey-grid p{margin-top:12px;max-width:470px}.journey-foot{margin-top:18px}.journey-number{right:0}.journey-grid article>svg{margin-bottom:17px}.about-section{gap:40px}.about-copy p{font-size:14px}.about-portrait>span{font-size:10px;padding:12px}}
-@media(max-width:640px){.works-heading h2{font-size:35px}.work-index a{font-size:12px;gap:7px;padding:16px 6px}.work-index a>svg:not(:last-child){display:none}.work-index a:last-child{font-size:11px}.project{scroll-margin-top:130px}.project-copy h3{font-size:31px}.project-copy h4{font-size:29px}.project-demo{box-shadow:5px 5px var(--ink)}.demo-chrome{padding-inline:10px;font-size:9px}.demo-disclosure{font-size:10px;margin-inline:12px}.project-demo figcaption{padding-inline:12px;font-size:10px}.demo-transcript{margin-inline:12px}.about-section{grid-template-columns:1fr;padding-top:70px;gap:60px}.about-portrait{max-width:290px;margin:auto}.about-copy h2{font-size:35px}.about-copy p{font-size:16px}.footer-top h2{font-size:40px}}
-
-
+@media(max-width:640px){.showcase-hero .hero-copy h1{font-size:11vw}.showcase-hero .hero-copy{padding-top:54px}.showcase-hero .hero-art{top:460px}.hero-mini-index{font-size:10px;margin-top:21px}.showcase-hero{min-height:940px}.works-heading h2{font-size:35px}.work-index a{font-size:12px;gap:7px;padding:16px 6px}.work-index a>svg:not(:last-child){display:none}.work-index a:last-child{font-size:11px}.project{scroll-margin-top:130px}.project-copy h3{font-size:31px}.project-copy h4{font-size:29px}.project-demo{box-shadow:5px 5px var(--ink)}.demo-chrome{padding-inline:10px;font-size:9px}.demo-disclosure{font-size:10px;margin-inline:12px}.project-demo figcaption{padding-inline:12px;font-size:10px}.demo-transcript{margin-inline:12px}.about-section{grid-template-columns:1fr;padding-top:70px;gap:60px}.about-portrait{max-width:290px;margin:auto}.about-copy h2{font-size:35px}.about-copy p{font-size:16px}.footer-top h2{font-size:40px}.showcase-hero .hero-bottom{max-width:45%;letter-spacing:.04em}}
+@media(min-width:641px) and (max-width:1000px){.showcase-hero .hero-tagline{font-size:18px;max-width:290px}.showcase-hero .hero-art{left:46%}}
+@media(max-width:360px){.showcase-hero .portrait-frame{width:250px;left:calc(50% - 125px)}.showcase-hero .sun-disc{width:280px;left:calc(50% - 140px)}.showcase-hero .speech-bubble{font-size:12px;padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){.project-demo,.about-portrait{transform:none!important}}
 .nu-confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:110}
 .nu-confetti>span{position:absolute;white-space:nowrap;font-weight:900;line-height:1.4;text-shadow:1px 1px var(--ink),-1px -1px var(--ink),1px -1px var(--ink),-1px 1px var(--ink);will-change:transform;animation:nu-rain var(--duration) var(--delay) both linear}
@@ -108,7 +109,9 @@ video:focus-visible,summary:focus-visible{outline:3px solid #70264e;outline-offs
 .journey-grid p{font-size:16px;line-height:1.9;font-weight:500}
 .journey-caption{font-size:13px;line-height:1.9;font-weight:500}
 .about-copy p{font-size:16px;line-height:1.95;font-weight:500}
-
-
+.hero-copy{animation:showcase-copy-in .78s .04s cubic-bezier(.2,.7,.2,1) both}
+.portrait-frame{animation:showcase-portrait-in .98s .1s cubic-bezier(.22,.7,.2,1) both}
+@keyframes showcase-copy-in{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes showcase-portrait-in{from{opacity:0;translate:24px 18px;rotate:-3deg}to{opacity:1;translate:0 0;rotate:0deg}}
 @media(max-width:640px){.project-copy h4{font-size:clamp(25px,7.2vw,29px);line-height:1.5}.nu-confetti>span{letter-spacing:-.025em}}
 @media(prefers-reduced-motion:reduce){.nu-confetti{display:none}.nu-pop.is-visible{animation:none!important}}

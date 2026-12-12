@@ -17,9 +17,7 @@ try{
   const tick=async ms=>{await page.clock.runFor(ms);await page.waitForTimeout(30);},checks=[];
   for(const id of ['bookvoice','aine','babylog','micbridge']){
    const figure=page.locator('#'+id+'-motion-demo'),stage=figure.locator('.feature-stage'),controls=figure.locator('.feature-controls');
-   await stage.evaluate(el=>window.__center(el));await tick(100);
-   for(let attempt=0;attempt<4 && await stage.getAttribute('data-playing')!=='true';attempt++) await tick(80);
-   assert.equal(await stage.getAttribute('data-playing'),'true',id+' autoplay at '+width);
+   await stage.evaluate(el=>window.__center(el));await tick(100);assert.equal(await stage.getAttribute('data-playing'),'true');
    await controls.evaluate(el=>window.__center(el));await tick(100);
    const y=await page.evaluate(()=>scrollY);
    await figure.locator('.feature-chapters button').first().evaluate(el=>el.click());await tick(350);
