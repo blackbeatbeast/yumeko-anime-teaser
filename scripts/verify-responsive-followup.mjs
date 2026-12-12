@@ -14,9 +14,9 @@ try{
   await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';document.querySelector('.hero').getAnimations({subtree:true}).forEach(a=>{if(a.effect.getTiming().iterations!==Infinity)a.finish();});});
   const tick=async ms=>{await page.clock.runFor(ms);await page.waitForTimeout(20);};await tick(100);
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert(!overflow,`Horizontal overflow ${JSON.stringify(c)}`);
-  const hero=await page.evaluate(()=>{const r=el=>{const x=el.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height};};return {card:r(document.querySelector('.hero-nu')),label:r(document.querySelector('.scroll-label')),copy:r(document.querySelector('.hero-bottom')),portrait:r(document.querySelector('.portrait-frame'))};});
-  assert(!overlaps(hero.card,hero.label),'Hero card overlaps scroll label '+JSON.stringify(c));assert(!overlaps(hero.copy,hero.label),'Hero footer text overlaps '+JSON.stringify(c));assert(!overlaps(hero.portrait,hero.label),'Portrait overlaps scroll label '+JSON.stringify(c));
-  assert(hero.label.left>=0&&hero.label.right<=c.width,'Scroll label clipped '+JSON.stringify(c));
+  const hero=await page.evaluate(()=>{const r=el=>{const x=el.getBoundingClientRect();return {left:x.left,right:x.right,top:x.top,bottom:x.bottom,width:x.width,height:x.height};};return {title:r(document.querySelector('#hero-title')),controls:r(document.querySelector('.sky-select')),link:r(document.querySelector('.to-works')),hero:r(document.querySelector('.sky'))};});
+  assert(!overlaps(hero.link,hero.controls),'Artwork controls overlap the works link '+JSON.stringify(c));
+  for(const rect of [hero.title,hero.link,hero.controls]) assert(rect.left>=0&&rect.right<=c.width&&rect.top>=hero.hero.top&&rect.bottom<=hero.hero.bottom,'Clipped cover '+JSON.stringify(c));
   if([641,850,2048].includes(c.width)&&c.zoom===1&&c.height===900)await page.screenshot({path:`${out}/hero-${c.width}.png`});
   await page.locator('.ticker').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await tick(100);
   const ticker=await page.locator('.ticker').evaluate(el=>{const g=[...el.querySelectorAll('.ticker-group')].map(x=>x.getBoundingClientRect().width);return {width:el.clientWidth,groups:g,repeats:el.querySelector('.ticker-group').children.length};});

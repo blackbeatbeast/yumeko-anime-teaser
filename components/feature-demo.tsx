@@ -87,7 +87,7 @@ export default function FeatureDemo({ id, name, scenes, phone = false, className
   }
 
   return <figure className={`project-demo feature-demo ${phone ? 'project-demo-phone' : ''}`} id={`${id}-motion-demo`} aria-label={`${name}の機能紹介アニメーション`}>
-    <div className="demo-chrome"><span><i /><i /><i /></span><span>{name}</span><span aria-hidden="true">↗</span></div>
+    <div className="demo-chrome"><span><i /><i /><i /></span><span>{name}</span><span aria-hidden="true">DEMO</span></div>
     <div className={`pv-caption ${!opening ? 'words-on' : ''}`} aria-hidden="true">
       <span className="pv-caption-index">0{index + 1}<i /></span>
       <div key={`copy-${index}`}><strong>{scene.title}</strong><span>{scene.detail}</span></div>
